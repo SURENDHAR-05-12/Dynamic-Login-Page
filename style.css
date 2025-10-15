@@ -1,0 +1,241 @@
+/* Import a nice font */
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f6f6f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    margin: 0;
+    background-image: url(snow.jpg);
+}
+
+h1 {
+    font-weight: bold;
+    margin: 0;
+}
+
+p {
+    font-size: 14px;
+    font-weight: 100;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    margin: 20px 0 30px;
+}
+
+span {
+    font-size: 12px;
+}
+
+a {
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 15px 0;
+}
+
+button {
+    border-radius: 20px;
+    border: 1px solid #FF4B2B;
+    background-color: #FF4B2B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 80ms ease-in;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:focus {
+    outline: none;
+}
+
+button.ghost {
+    background-color: #FF4B2B;
+    border-color: #FF4B2B;
+}
+
+form {
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 50px;
+    height: 100%;
+    text-align: center;
+}
+
+input {
+    background-color: transparent;
+    border:  1px solid black;
+    border-radius: 25px;
+    padding: 12px 15px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+input::placeholder{
+    color: black;
+}
+
+/* --- Container Layout and Transition Styles --- */
+
+.container {
+    background-color: transparent;
+    border-radius: 10px;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 
+                0 10px 10px rgba(0,0,0,0.22);
+    position: relative;
+    overflow: hidden;
+    width: 768px; /* Standard size for this effect */
+    max-width: 100%;
+    min-height: 480px;
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out; /* Transition for form movement */
+}
+
+/* Initially place the Sign-Up panel to the left (hidden) and Sign-In panel to the right (visible) */
+.sign-in-container {
+    left: 0;
+    width: 50%; /* Takes half the container width */
+    z-index: 2; /* Ensure it's above the Sign-Up panel initially */
+}
+
+.sign-in-container a{
+    color: rgb(0, 0, 0);
+}
+
+.sign-in-container h1{
+    position: absolute;
+    bottom: 350px;
+}
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0; /* Initially hidden */
+    z-index: 1;
+}
+
+.sign-up-container h1{
+    position: absolute;
+    bottom: 360px;
+}
+
+/* The Overlay that slides */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%; /* Starts half way across the container */
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out; /* The main sliding transition */
+    z-index: 100; /* Must be on top of everything */
+}
+
+.overlay {
+    background: transparent;
+    background:transparent;
+    background: transparent;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 0;
+    color: #FFFFFF;
+    position: relative;
+    left: -100%; /* Initially shifts the content of the overlay back by 100% of its own width */
+    height: 100%;
+    width: 200%; /* Twice the width of the overlay-container to hold two panels */
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out; /* This moves the actual content inside the overlay */
+}
+
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left {
+    transform: translateX(-200%); /* Initial position off-screen */
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0); /* Initial position on-screen */
+}
+
+/* --- Active State Classes (The MAGIC) --- */
+
+/* 1. When 'right-panel-active' is applied to the container, slide the overlay */
+.container.right-panel-active .overlay-container {
+    transform: translateX(-100%); /* Moves the overlay-container to the left (covering the old login form) */
+}
+
+/* 2. Move the Sign In (Login) form to the right (off-screen) */
+.container.right-panel-active .sign-in-container {
+    transform: translateX(100%); /* Make it move to the right */
+    opacity: 0; /* Hide it immediately as it moves */
+    z-index: 1; /* Put it behind the Sign Up form */
+}
+
+/* 3. Move the Sign Up (Register) form into view (from left to center) */
+.container.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1; /* Make it visible */
+    z-index: 5; /* Ensure it covers the sign-in form */
+    animation: show 0.6s;
+}
+
+/* 4. Slide the actual content inside the overlay back to show the opposite panel */
+.container.right-panel-active .overlay {
+    transform: translateX(50%); /* Moves the overlay content */
+}
+
+/* 5. Adjust the overlay panels for their new position */
+.container.right-panel-active .overlay-left {
+    transform: translateX(0); /* Bring the left panel back to center */
+}
+
+.container.right-panel-active .overlay-right {
+    transform: translateX(20%); /* Push the right panel slightly off-screen */
+}
+
+/* Simple animation for form fading in */
+@keyframes show {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
